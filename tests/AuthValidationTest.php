@@ -47,6 +47,24 @@ final class AuthValidationTest extends TestCase
         ];
     }
 
+    public function testCancelledLoginStopsBeforeContactingSteam(): void
+    {
+        $uri = $this->createStub(UriInterface::class);
+        $uri->method('getQuery')->willReturn('openid.mode=cancel');
+
+        $client = $this->createMock(ClientInterface::class);
+        $client->expects($this->never())->method('sendRequest');
+
+        $authenticator = new SteamAuthenticator(
+            $uri,
+            $client,
+            $this->createStub(RequestFactoryInterface::class),
+        );
+
+        $this->expectException(InvalidQueryValidationException::class);
+        $authenticator->auth();
+    }
+
     /**
      * @throws Exception
      * @throws ClientExceptionInterface

@@ -91,6 +91,12 @@ final class SteamResponsesTest extends TestCase
         $steamAuthenticator->auth();
 
         $this->assertInstanceOf(SteamUserDto::class, $steamAuthenticator->getSteamUser());
+        $user = $steamAuthenticator->getSteamUser();
+        $this->assertSame('76561198019153518', $user->getSteamId());
+        $this->assertSame('PUSHASTIY', $user->getPersonaName());
+        $this->assertSame('https://steamcommunity.com/id/ilzrv/', $user->getProfileUrl());
+        $this->assertSame('VI', $user->getLocCountryCode());
+        $this->assertNull($user->getPlayerLevel());
     }
 
     public function testValidSteamResponseWithPlayerLevel(): void
